@@ -1,0 +1,454 @@
+/* style.css — D&D fantasy-themed config UI for the AI Dungeon Master
+ *
+ * Dark background with parchment-colored panels and medieval styling.
+ * Designed to be approachable for a non-technical parent.
+ */
+
+/* ── CSS Reset & Base ──────────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-dark: #1a1210;
+    --bg-panel: #2a2018;
+    --bg-card: #342a1e;
+    --bg-input: #1e1814;
+    --border-wood: #5a4430;
+    --border-gold: #8b7340;
+    --text-light: #e8dcc8;
+    --text-muted: #b0a090;
+    --text-gold: #d4a840;
+    --text-heading: #f0d878;
+    --accent-red: #cc3820;
+    --accent-green: #30a848;
+    --accent-blue: #3080d0;
+    --accent-purple: #8040c0;
+    --btn-primary: #8b6020;
+    --btn-primary-hover: #a07028;
+    --btn-danger: #802018;
+    --btn-danger-hover: #a02820;
+    --btn-success: #206830;
+    --btn-success-hover: #288038;
+    --radius: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ── Header ────────────────────────────────────────────────────── */
+.header {
+    text-align: center;
+    padding: 24px 16px 16px;
+    border-bottom: 2px solid var(--border-wood);
+    background: linear-gradient(180deg, #221810, var(--bg-dark));
+}
+
+.header h1 {
+    font-size: 28px;
+    color: var(--text-heading);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    letter-spacing: 1px;
+}
+
+.header p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 4px;
+    font-style: italic;
+}
+
+/* ── Tab Navigation ────────────────────────────────────────────── */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    padding: 12px 16px 0;
+    background: var(--bg-dark);
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background: var(--bg-panel);
+    color: var(--text-muted);
+    border: 1px solid var(--border-wood);
+    border-bottom: none;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: var(--radius) var(--radius) 0 0;
+    transition: all 0.2s;
+}
+
+.tab-btn:hover {
+    background: var(--bg-card);
+    color: var(--text-light);
+}
+
+.tab-btn.active {
+    background: var(--bg-card);
+    color: var(--text-gold);
+    border-color: var(--border-gold);
+    font-weight: bold;
+}
+
+/* ── Tab Content ───────────────────────────────────────────────── */
+.tab-content {
+    display: none;
+    padding: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ── Panels / Cards ────────────────────────────────────────────── */
+.panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-wood);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+}
+
+.panel h2 {
+    font-size: 18px;
+    color: var(--text-heading);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-wood);
+}
+
+.panel h3 {
+    font-size: 15px;
+    color: var(--text-gold);
+    margin-bottom: 10px;
+}
+
+/* ── Form Elements ─────────────────────────────────────────────── */
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-wood);
+    border-radius: 4px;
+    color: var(--text-light);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--border-gold);
+}
+
+.form-group textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.form-row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+}
+
+/* ── Toggle Switch ─────────────────────────────────────────────── */
+.toggle-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+}
+
+.toggle-group label {
+    margin-bottom: 0;
+}
+
+.toggle {
+    position: relative;
+    width: 48px;
+    height: 26px;
+}
+
+.toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle .slider {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-input);
+    border: 1px solid var(--border-wood);
+    border-radius: 26px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.toggle .slider::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 2px;
+    bottom: 2px;
+    background: var(--text-muted);
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.toggle input:checked + .slider {
+    background: var(--btn-primary);
+    border-color: var(--border-gold);
+}
+
+.toggle input:checked + .slider::before {
+    transform: translateX(22px);
+    background: var(--text-heading);
+}
+
+/* ── Range Slider ──────────────────────────────────────────────── */
+.range-group {
+    margin-bottom: 14px;
+}
+
+.range-group label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.range-group label span {
+    color: var(--text-gold);
+}
+
+.range-group input[type="range"] {
+    width: 100%;
+    height: 6px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--bg-input);
+    border-radius: 3px;
+    outline: none;
+}
+
+.range-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--text-gold);
+    cursor: pointer;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border: 1px solid var(--border-wood);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: var(--btn-primary);
+    color: var(--text-light);
+    border-color: var(--border-gold);
+}
+
+.btn-primary:hover {
+    background: var(--btn-primary-hover);
+}
+
+.btn-success {
+    background: var(--btn-success);
+    color: var(--text-light);
+    border-color: #30854a;
+}
+
+.btn-success:hover {
+    background: var(--btn-success-hover);
+}
+
+.btn-danger {
+    background: var(--btn-danger);
+    color: var(--text-light);
+    border-color: #a03020;
+}
+
+.btn-danger:hover {
+    background: var(--btn-danger-hover);
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-muted);
+    border-color: var(--border-wood);
+}
+
+.btn-outline:hover {
+    background: var(--bg-panel);
+    color: var(--text-light);
+}
+
+/* ── Player / NPC Cards ────────────────────────────────────────── */
+.character-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-wood);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.character-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.character-card .card-header h3 {
+    margin: 0;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: var(--accent-red);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.remove-btn:hover {
+    background: rgba(204, 56, 32, 0.2);
+}
+
+/* ── Action Bar (bottom) ───────────────────────────────────────── */
+.action-bar {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg-dark);
+    border-top: 2px solid var(--border-wood);
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    z-index: 100;
+}
+
+/* ── Toast Notification ────────────────────────────────────────── */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: bold;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s;
+    z-index: 200;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast.success {
+    background: var(--btn-success);
+    color: white;
+    border: 1px solid #30854a;
+}
+
+.toast.error {
+    background: var(--btn-danger);
+    color: white;
+    border: 1px solid #a03020;
+}
+
+/* ── Voice Preview ─────────────────────────────────────────────── */
+.voice-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+}
+
+.voice-row select {
+    flex: 1;
+}
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+    .form-row,
+    .form-row-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .tabs {
+        gap: 2px;
+    }
+
+    .tab-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}

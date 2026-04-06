@@ -1,0 +1,35 @@
+# requirements.txt — AI Dungeon Master dependencies
+#
+# Install with: pip install -r requirements.txt
+#
+# Note: Some packages have platform-specific requirements.
+# - keyboard: Only needed for DEV_MODE (Windows PTT mock via spacebar)
+# - Jetson.GPIO: Only available on Jetson, install separately on production
+# - piper-tts: May need manual install on Jetson ARM64, see README
+
+# LLM interface (Ollama OpenAI-compatible API)
+openai>=1.0,<2.0
+requests>=2.31,<3.0
+
+# Speech-to-text
+openai-whisper>=20231117
+
+# Text-to-speech (Piper called via subprocess, but helper package useful)
+piper-tts>=1.2,<2.0
+
+# Audio capture and playback
+pyaudio>=0.2.13,<1.0
+numpy>=1.24,<2.0
+soundfile>=0.12,<1.0
+
+# Display and UI
+pygame>=2.5,<3.0
+
+# Web config UI
+flask>=3.0,<4.0
+
+# Campaign config parsing
+pyyaml>=6.0,<7.0
+
+# PTT mock via keyboard (Windows dev only, not needed on Jetson)
+keyboard>=0.13,<1.0

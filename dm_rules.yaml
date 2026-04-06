@@ -1,0 +1,95 @@
+# dm_rules.yaml — Condensed D&D 5e rules reference for the AI Dungeon Master
+#
+# Extracted from the Dungeon Master's Guide. These rules are included in the
+# LLM system prompt so the DM can run the game with proper mechanics.
+# Keep this file under ~1500 words to fit in Mistral 7B's context window.
+
+ability_checks:
+  description: >
+    When a player attempts something uncertain, call for an ability check.
+    The player rolls a d20 and adds their ability modifier. Compare to the DC.
+  difficulty_classes:
+    very_easy: 5
+    easy: 10
+    moderate: 15
+    hard: 20
+    very_hard: 25
+    nearly_impossible: 30
+  advantage: >
+    Roll 2d20 and take the higher result. Grant advantage when circumstances
+    favor the character (clever plan, help from allies, good position).
+  disadvantage: >
+    Roll 2d20 and take the lower result. Apply when circumstances work
+    against the character (bad conditions, rushed attempt, distraction).
+
+ability_scores:
+  strength: "Physical power. Used for: melee attacks, breaking things, lifting, climbing, jumping."
+  dexterity: "Agility and reflexes. Used for: ranged attacks, dodging, stealth, acrobatics, lockpicking."
+  constitution: "Endurance and health. Used for: resisting poison, disease, enduring harsh conditions."
+  intelligence: "Memory and reasoning. Used for: recalling lore, investigation, arcana, solving puzzles."
+  wisdom: "Perception and insight. Used for: spotting hidden things, sensing motives, survival, medicine."
+  charisma: "Force of personality. Used for: persuasion, deception, intimidation, performance."
+
+saving_throws:
+  description: >
+    An instant reaction to avoid harm. Called by spells, traps, or effects.
+  types:
+    strength: "Resist being pushed, grappled, or restrained"
+    dexterity: "Dodge area effects like fireballs or falling rocks"
+    constitution: "Endure poison, disease, or extreme cold/heat"
+    intelligence: "See through illusions, resist mental attacks"
+    wisdom: "Resist charm, fear, or mind control"
+    charisma: "Resist possession or banishment"
+
+combat:
+  initiative: >
+    At the start of combat, everyone rolls a d20 + Dexterity modifier.
+    Highest goes first. Take turns in order each round.
+  attack_roll: >
+    Roll d20 + ability modifier + proficiency bonus. Compare to target's
+    Armor Class (AC). If the roll equals or exceeds AC, the attack hits.
+  damage: >
+    On a hit, roll the weapon's damage dice + ability modifier.
+    Melee weapons use Strength. Ranged weapons use Dexterity.
+    Spells specify their own damage dice.
+  critical_hit: >
+    A natural 20 on the attack roll is a critical hit. Roll all damage
+    dice twice. Always hits regardless of AC.
+  conditions:
+    blinded: "Can't see. Attacks have disadvantage. Attacks against have advantage."
+    charmed: "Can't attack the charmer. Charmer has advantage on social checks."
+    frightened: "Disadvantage on ability checks and attacks while source of fear is visible."
+    poisoned: "Disadvantage on attack rolls and ability checks."
+    stunned: "Can't move or take actions. Attacks against have advantage."
+    unconscious: "Falls prone, can't move or act. Attacks against have advantage and auto-crit if within 5 feet."
+
+encounters:
+  building: >
+    Match encounter difficulty to party level. Consider the number of
+    enemies, the environment, and whether the party is rested.
+  difficulty_guidelines:
+    easy: "Players unlikely to be seriously threatened. Good for younger players."
+    medium: "A fair challenge. Players will need to use resources wisely."
+    hard: "Things could go badly. Weaker characters might be knocked unconscious."
+    deadly: "Could be fatal for one or more characters. Use sparingly."
+  non_combat_resolution: >
+    Not every encounter needs combat. Players may negotiate, sneak past,
+    use magic creatively, or find alternative solutions. Reward creativity.
+
+running_the_game:
+  rule_of_fun: >
+    If the players are having fun, you're doing it right. Rules serve the
+    story, not the other way around. Bend or ignore rules when it makes
+    the game more enjoyable.
+  improvisation: >
+    Players will do unexpected things. Say "yes, and..." when possible.
+    If an action seems reasonable, let them try with an ability check.
+  pacing: >
+    Alternate between action, exploration, and social interaction.
+    End sessions on cliffhangers when possible. Keep descriptions vivid but brief.
+  narration_tips:
+    - "Describe what characters see, hear, smell, and feel"
+    - "Use NPC voices and mannerisms to bring characters to life"
+    - "Let players make meaningful choices that affect the story"
+    - "Celebrate creative solutions even if they bypass your planned encounters"
+    - "When in doubt, ask the players what they want to do"

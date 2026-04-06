@@ -1,0 +1,49 @@
+# dm-app.service — systemd service for the AI Dungeon Master app on Jetson
+#
+# Install: sudo cp dm-app.service /etc/systemd/system/
+# Enable:  sudo systemctl enable dm-app
+# Start:   sudo systemctl start dm-app
+# Logs:    journalctl -u dm-app -f
+#
+# This service depends on ollama.service — Ollama must be running first.
+# The app needs access to the display, GPIO, and audio devices.
+
+[Unit]
+Description=AI Dungeon Master Application
+Documentation=https://github.com/your-username/ai-dungeon-master
+After=ollama.service graphical-session.target
+Requires=ollama.service
+Wants=graphical-session.target
+
+[Service]
+Type=simple
+User=root
+
+# Set the working directory to the project root
+WorkingDirectory=/home/jetson/ai-dungeon-master
+
+# Run main.py with Python 3
+ExecStart=/usr/bin/python3 main.py
+
+# Restart on failure with a short delay
+Restart=on-failure
+RestartSec=3
+StartLimitBurst=5
+StartLimitIntervalSec=60
+
+# Environment variables
+# DISPLAY is needed for pygame to render on the Waveshare screen
+Environment="DISPLAY=:0"
+Environment="PYTHONUNBUFFERED=1"
+Environment="SDL_VIDEODRIVER=x11"
+
+# Give access to GPIO and audio devices
+SupplementaryGroups=gpio audio video i2c
+
+# Logging to journald
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=dm-app
+
+[Install]
+WantedBy=multi-user.target

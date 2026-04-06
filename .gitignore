@@ -1,0 +1,33 @@
+# Local files (PDFs, personal docs, large assets)
+local/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Piper binary and voice models (too large for git)
+piper/
+voices/
+
+# Save files
+saves/
+
+# Environment
+.env
+*.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# PyAudio build artifacts
+*.so
+*.dll

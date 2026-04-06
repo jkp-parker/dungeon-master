@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Dungeon Master — Config</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- ── Header ──────────────────────────────────────────────────── -->
+<div class="header">
+    <h1>AI Dungeon Master</h1>
+    <p>Configure your adventure before the quest begins</p>
+</div>
+
+<!-- ── Tab Navigation ──────────────────────────────────────────── -->
+<div class="tabs">
+    <button class="tab-btn active" data-tab="campaign">Campaign</button>
+    <button class="tab-btn" data-tab="guardrails">Guardrails</button>
+    <button class="tab-btn" data-tab="party">Party</button>
+    <button class="tab-btn" data-tab="characters">Characters</button>
+    <button class="tab-btn" data-tab="adventure">Adventure</button>
+</div>
+
+<!-- ── Campaign Tab ────────────────────────────────────────────── -->
+<div id="tab-campaign" class="tab-content active">
+    <div class="panel">
+        <h2>Campaign Settings</h2>
+        <div class="form-group">
+            <label for="campaign-name">Campaign Name</label>
+            <input type="text" id="campaign-name" placeholder="The Lost Crown of Eldenmoor">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="campaign-setting">Setting</label>
+                <select id="campaign-setting">
+                    <option value="classic fantasy">Classic Fantasy</option>
+                    <option value="sci-fi">Sci-Fi</option>
+                    <option value="pirates">Pirates</option>
+                    <option value="steampunk">Steampunk</option>
+                    <option value="mythology">Mythology</option>
+                    <option value="superheroes">Superheroes</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="campaign-tone">Tone</label>
+                <select id="campaign-tone">
+                    <option value="adventurous">Adventurous</option>
+                    <option value="spooky">Spooky</option>
+                    <option value="comedic">Comedic</option>
+                    <option value="heroic">Heroic</option>
+                    <option value="mysterious">Mysterious</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="campaign-age">Player Age Group</label>
+            <select id="campaign-age">
+                <option value="6-9">6–9 (Young Adventurers)</option>
+                <option value="10-13">10–13 (Junior Heroes)</option>
+                <option value="14+">14+ (Veteran Questers)</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<!-- ── Guardrails Tab ──────────────────────────────────────────── -->
+<div id="tab-guardrails" class="tab-content">
+    <div class="panel">
+        <h2>Safety Guardrails</h2>
+        <p style="color: var(--text-muted); margin-bottom: 16px; font-size: 13px;">
+            These settings control the content the Dungeon Master is allowed to include.
+        </p>
+
+        <div class="form-group">
+            <label for="violence-level">Violence Level</label>
+            <select id="violence-level">
+                <option value="none">None — Puzzles and talking only</option>
+                <option value="minimal">Minimal — Mild action (sword clashes, magic blasts)</option>
+                <option value="moderate">Moderate — Action-adventure combat</option>
+            </select>
+        </div>
+
+        <div class="toggle-group">
+            <label>Allow mildly scary content</label>
+            <label class="toggle">
+                <input type="checkbox" id="scary-content">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="toggle-group">
+            <label>Player characters can be permanently defeated</label>
+            <label class="toggle">
+                <input type="checkbox" id="player-death">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="toggle-group">
+            <label>Adventure is always winnable</label>
+            <label class="toggle">
+                <input type="checkbox" id="always-winnable" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="range-group">
+            <label>
+                Max narration words per response
+                <span id="max-words-display">120</span>
+            </label>
+            <input type="range" id="max-words" min="20" max="200" value="120" step="10">
+        </div>
+    </div>
+</div>
+
+<!-- ── Party Tab ────────────────────────────────────────────────── -->
+<div id="tab-party" class="tab-content">
+    <div class="panel">
+        <h2>Player Characters</h2>
+        <p style="color: var(--text-muted); margin-bottom: 16px; font-size: 13px;">
+            Add each player's character. The Dungeon Master will address them by name.
+        </p>
+        <div id="party-list">
+            <!-- Player cards inserted by JavaScript -->
+        </div>
+        <button class="btn btn-outline" onclick="addPlayer()">+ Add Player</button>
+    </div>
+</div>
+
+<!-- ── Characters Tab ──────────────────────────────────────────── -->
+<div id="tab-characters" class="tab-content">
+    <div class="panel">
+        <h2>Narrator Voice</h2>
+        <div class="form-group">
+            <label>Narrator Personality</label>
+            <textarea id="narrator-personality" rows="3" placeholder="A warm, enthusiastic storyteller..."></textarea>
+        </div>
+        <div class="voice-row">
+            <div class="form-group" style="flex:1">
+                <label for="narrator-voice">Narrator Voice</label>
+                <select id="narrator-voice"></select>
+            </div>
+            <button class="btn btn-small btn-outline" onclick="previewVoice('narrator-voice')" style="margin-bottom:14px">
+                Preview
+            </button>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>NPCs</h2>
+        <p style="color: var(--text-muted); margin-bottom: 16px; font-size: 13px;">
+            Named characters the players will meet during the adventure.
+        </p>
+        <div id="npc-list">
+            <!-- NPC cards inserted by JavaScript -->
+        </div>
+        <button class="btn btn-outline" onclick="addNPC()">+ Add NPC</button>
+    </div>
+</div>
+
+<!-- ── Adventure Tab ───────────────────────────────────────────── -->
+<div id="tab-adventure" class="tab-content">
+    <div class="panel">
+        <h2>Adventure Arc</h2>
+        <div class="form-group">
+            <label for="adventure-title">Adventure Title</label>
+            <input type="text" id="adventure-title" placeholder="The Lost Crown of Eldenmoor">
+        </div>
+
+        <h3>Three-Act Structure</h3>
+        <div class="form-group">
+            <label for="act-1">Act 1 — The Beginning</label>
+            <textarea id="act-1" rows="3" placeholder="The party arrives and learns of the quest..."></textarea>
+        </div>
+        <div class="form-group">
+            <label for="act-2">Act 2 — The Journey</label>
+            <textarea id="act-2" rows="3" placeholder="The party faces challenges and makes allies..."></textarea>
+        </div>
+        <div class="form-group">
+            <label for="act-3">Act 3 — The Climax</label>
+            <textarea id="act-3" rows="3" placeholder="The party confronts the final challenge..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="win-condition">Win Condition</label>
+            <textarea id="win-condition" rows="2" placeholder="How do the players win the adventure?"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="opening-scene">Opening Scene Narration</label>
+            <textarea id="opening-scene" rows="5" placeholder="The very first thing the Dungeon Master says when the session begins..."></textarea>
+        </div>
+    </div>
+</div>
+
+<!-- ── Toast Notification ──────────────────────────────────────── -->
+<div id="toast" class="toast"></div>
+
+<!-- ── Action Bar ──────────────────────────────────────────────── -->
+<div class="action-bar">
+    <button class="btn btn-primary" onclick="saveConfig()">Save Configuration</button>
+    <button class="btn btn-success" onclick="startSession()">Start Session</button>
+</div>
+
+<script>
+// ── State ────────────────────────────────────────────────────────
+let config = {};
+let availableVoices = [];
+
+// ── Tab Switching ────────────────────────────────────────────────
+document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+});
+
+// ── Range Slider Display ─────────────────────────────────────────
+document.getElementById('max-words').addEventListener('input', (e) => {
+    document.getElementById('max-words-display').textContent = e.target.value;
+});
+
+// ── Load Config on Page Load ─────────────────────────────────────
+async function loadConfig() {
+    try {
+        const res = await fetch('/api/config');
+        config = await res.json();
+        populateForm(config);
+    } catch (err) {
+        showToast('Failed to load config: ' + err.message, 'error');
+    }
+}
+
+async function loadVoices() {
+    try {
+        const res = await fetch('/api/voices');
+        const data = await res.json();
+        availableVoices = data.voices || [];
+        populateVoiceDropdowns();
+    } catch (err) {
+        console.warn('Could not load voices:', err);
+        availableVoices = [
+            'en_US-ryan-high', 'en_US-danny-low',
+            'en_GB-alba-medium', 'en_GB-cori-high'
+        ];
+        populateVoiceDropdowns();
+    }
+}
+
+// ── Populate Form from Config ────────────────────────────────────
+function populateForm(cfg) {
+    // Campaign
+    if (cfg.campaign) {
+        document.getElementById('campaign-name').value = cfg.campaign.name || '';
+        setSelectValue('campaign-setting', cfg.campaign.setting);
+        setSelectValue('campaign-tone', cfg.campaign.tone);
+        setSelectValue('campaign-age', cfg.campaign.age_group);
+    }
+
+    // Guardrails
+    if (cfg.guardrails) {
+        setSelectValue('violence-level', cfg.guardrails.violence);
+        document.getElementById('scary-content').checked = cfg.guardrails.scary_content || false;
+        document.getElementById('player-death').checked = cfg.guardrails.player_character_death || false;
+        document.getElementById('always-winnable').checked = cfg.guardrails.always_winnable !== false;
+        document.getElementById('max-words').value = cfg.guardrails.max_narration_words || 120;
+        document.getElementById('max-words-display').textContent = cfg.guardrails.max_narration_words || 120;
+    }
+
+    // Party
+    const partyList = document.getElementById('party-list');
+    partyList.innerHTML = '';
+    if (cfg.party) {
+        cfg.party.forEach((pc, i) => addPlayer(pc));
+    }
+
+    // Characters
+    if (cfg.characters) {
+        if (cfg.characters.narrator) {
+            document.getElementById('narrator-personality').value = cfg.characters.narrator.personality || '';
+            // Voice is set after voices load
+        }
+
+        const npcList = document.getElementById('npc-list');
+        npcList.innerHTML = '';
+        if (cfg.characters.npcs) {
+            cfg.characters.npcs.forEach(npc => addNPC(npc));
+        }
+    }
+
+    // Adventure
+    if (cfg.adventure) {
+        document.getElementById('adventure-title').value = cfg.adventure.title || '';
+        if (cfg.adventure.arc) {
+            cfg.adventure.arc.forEach(act => {
+                const el = document.getElementById('act-' + act.act);
+                if (el) el.value = act.summary || '';
+            });
+        }
+        document.getElementById('win-condition').value = cfg.adventure.win_condition || '';
+        document.getElementById('opening-scene').value = cfg.adventure.opening_scene || '';
+    }
+}
+
+function setSelectValue(id, value) {
+    const el = document.getElementById(id);
+    if (!el || !value) return;
+    for (let opt of el.options) {
+        if (opt.value === value) {
+            opt.selected = true;
+            return;
+        }
+    }
+}
+
+// ── Voice Dropdowns ──────────────────────────────────────────────
+function populateVoiceDropdowns() {
+    // Populate all voice select elements
+    document.querySelectorAll('select[id$="-voice"]').forEach(select => {
+        const currentVal = select.value;
+        select.innerHTML = '';
+        availableVoices.forEach(v => {
+            const opt = document.createElement('option');
+            opt.value = v;
+            opt.textContent = v;
+            select.appendChild(opt);
+        });
+        if (currentVal) select.value = currentVal;
+    });
+
+    // Set narrator voice from config
+    if (config.characters && config.characters.narrator) {
+        document.getElementById('narrator-voice').value = config.characters.narrator.voice || 'en_US-ryan-high';
+    }
+
+    // Set NPC voices from config
+    if (config.characters && config.characters.npcs) {
+        config.characters.npcs.forEach((npc, i) => {
+            const voiceEl = document.getElementById('npc-voice-' + i);
+            if (voiceEl && npc.voice) voiceEl.value = npc.voice;
+        });
+    }
+}
+
+async function previewVoice(selectId) {
+    const voice = document.getElementById(selectId).value;
+    if (!voice) return;
+
+    try {
+        const res = await fetch('/api/preview_voice', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ voice: voice })
+        });
+
+        if (!res.ok) {
+            const err = await res.json();
+            showToast(err.error || 'Preview failed', 'error');
+            return;
+        }
+
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const audio = new Audio(url);
+        audio.play();
+    } catch (err) {
+        showToast('Voice preview failed: ' + err.message, 'error');
+    }
+}
+
+// ── Player Character Management ──────────────────────────────────
+let playerCount = 0;
+
+function addPlayer(data = null) {
+    const i = playerCount++;
+    const card = document.createElement('div');
+    card.className = 'character-card';
+    card.id = 'player-' + i;
+
+    card.innerHTML = `
+        <div class="card-header">
+            <h3>Player ${i + 1}</h3>
+            <button class="remove-btn" onclick="removePlayer(${i})">&#x2715;</button>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Character Name</label>
+                <input type="text" id="pc-name-${i}" value="${data ? data.name : ''}" placeholder="Finn">
+            </div>
+            <div class="form-group">
+                <label>Player Age</label>
+                <input type="number" id="pc-age-${i}" value="${data ? data.player_age : ''}" min="4" max="18" placeholder="10">
+            </div>
+        </div>
+        <div class="form-row-3">
+            <div class="form-group">
+                <label>Race</label>
+                <select id="pc-race-${i}">
+                    ${['Human','Elf','Dwarf','Halfling','Gnome','Half-Orc','Dragonborn','Tiefling'].map(r =>
+                        `<option value="${r}" ${data && data.race === r ? 'selected' : ''}>${r}</option>`
+                    ).join('')}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Class</label>
+                <select id="pc-class-${i}">
+                    ${['Warrior','Mage','Ranger','Rogue','Cleric','Paladin','Bard','Druid'].map(c =>
+                        `<option value="${c}" ${data && data.class === c ? 'selected' : ''}>${c}</option>`
+                    ).join('')}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Max HP</label>
+                <input type="number" id="pc-hp-${i}" value="${data ? data.max_hp : 100}" min="10" max="999">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Starting Gold</label>
+                <input type="number" id="pc-gold-${i}" value="${data ? data.starting_gold : 10}" min="0" max="999">
+            </div>
+            <div class="form-group">
+                <label>Special Ability</label>
+                <input type="text" id="pc-ability-${i}" value="${data ? data.special_ability : ''}" placeholder="Eagle Eye — spots hidden objects">
+            </div>
+        </div>
+    `;
+
+    document.getElementById('party-list').appendChild(card);
+}
+
+function removePlayer(index) {
+    const card = document.getElementById('player-' + index);
+    if (card) card.remove();
+}
+
+// ── NPC Management ───────────────────────────────────────────────
+let npcCount = 0;
+
+function addNPC(data = null) {
+    const i = npcCount++;
+    const card = document.createElement('div');
+    card.className = 'character-card';
+    card.id = 'npc-' + i;
+
+    const voiceOptions = availableVoices.map(v =>
+        `<option value="${v}" ${data && data.voice === v ? 'selected' : ''}>${v}</option>`
+    ).join('');
+
+    card.innerHTML = `
+        <div class="card-header">
+            <h3>${data ? data.name : 'New NPC'}</h3>
+            <button class="remove-btn" onclick="removeNPC(${i})">&#x2715;</button>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="npc-name-${i}" value="${data ? data.name : ''}" placeholder="Elara"
+                       oninput="this.closest('.character-card').querySelector('h3').textContent = this.value || 'New NPC'">
+            </div>
+            <div class="form-group">
+                <label>Voice</label>
+                <div class="voice-row">
+                    <select id="npc-voice-${i}">${voiceOptions}</select>
+                    <button class="btn btn-small btn-outline" onclick="previewVoice('npc-voice-${i}')">Preview</button>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Personality</label>
+            <textarea id="npc-personality-${i}" rows="2" placeholder="A wise old herbalist...">${data ? data.personality : ''}</textarea>
+        </div>
+        <div class="form-row">
+            <div class="toggle-group">
+                <label>Friendly</label>
+                <label class="toggle">
+                    <input type="checkbox" id="npc-friendly-${i}" ${data && data.friendly !== false ? 'checked' : ''}>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="form-group">
+                <label>Motivation</label>
+                <input type="text" id="npc-motivation-${i}" value="${data ? data.motivation : ''}" placeholder="Wants to protect the forest">
+            </div>
+        </div>
+    `;
+
+    document.getElementById('npc-list').appendChild(card);
+}
+
+function removeNPC(index) {
+    const card = document.getElementById('npc-' + index);
+    if (card) card.remove();
+}
+
+// ── Gather Form Data ─────────────────────────────────────────────
+function gatherConfig() {
+    // Gather party data from all remaining player cards
+    const party = [];
+    document.querySelectorAll('#party-list .character-card').forEach(card => {
+        const i = card.id.split('-')[1];
+        const name = document.getElementById('pc-name-' + i)?.value;
+        if (!name) return;
+        party.push({
+            name: name,
+            race: document.getElementById('pc-race-' + i)?.value || 'Human',
+            class: document.getElementById('pc-class-' + i)?.value || 'Adventurer',
+            player_age: parseInt(document.getElementById('pc-age-' + i)?.value) || 10,
+            special_ability: document.getElementById('pc-ability-' + i)?.value || '',
+            max_hp: parseInt(document.getElementById('pc-hp-' + i)?.value) || 100,
+            starting_gold: parseInt(document.getElementById('pc-gold-' + i)?.value) || 10,
+        });
+    });
+
+    // Gather NPC data
+    const npcs = [];
+    document.querySelectorAll('#npc-list .character-card').forEach(card => {
+        const i = card.id.split('-')[1];
+        const name = document.getElementById('npc-name-' + i)?.value;
+        if (!name) return;
+        npcs.push({
+            name: name,
+            voice: document.getElementById('npc-voice-' + i)?.value || 'en_US-ryan-high',
+            personality: document.getElementById('npc-personality-' + i)?.value || '',
+            friendly: document.getElementById('npc-friendly-' + i)?.checked || false,
+            motivation: document.getElementById('npc-motivation-' + i)?.value || '',
+        });
+    });
+
+    return {
+        campaign: {
+            name: document.getElementById('campaign-name').value,
+            setting: document.getElementById('campaign-setting').value,
+            tone: document.getElementById('campaign-tone').value,
+            age_group: document.getElementById('campaign-age').value,
+        },
+        guardrails: {
+            violence: document.getElementById('violence-level').value,
+            scary_content: document.getElementById('scary-content').checked,
+            language: 'clean',
+            player_character_death: document.getElementById('player-death').checked,
+            max_narration_words: parseInt(document.getElementById('max-words').value),
+            always_winnable: document.getElementById('always-winnable').checked,
+        },
+        party: party,
+        characters: {
+            narrator: {
+                voice: document.getElementById('narrator-voice').value,
+                personality: document.getElementById('narrator-personality').value,
+            },
+            npcs: npcs,
+        },
+        adventure: {
+            title: document.getElementById('adventure-title').value,
+            arc: [
+                { act: 1, summary: document.getElementById('act-1').value },
+                { act: 2, summary: document.getElementById('act-2').value },
+                { act: 3, summary: document.getElementById('act-3').value },
+            ],
+            win_condition: document.getElementById('win-condition').value,
+            opening_scene: document.getElementById('opening-scene').value,
+        },
+    };
+}
+
+// ── Save Config ──────────────────────────────────────────────────
+async function saveConfig() {
+    const data = gatherConfig();
+    try {
+        const res = await fetch('/api/config', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+        });
+        const result = await res.json();
+        if (res.ok) {
+            showToast('Configuration saved!', 'success');
+        } else {
+            showToast('Save failed: ' + (result.error || 'Unknown error'), 'error');
+        }
+    } catch (err) {
+        showToast('Save failed: ' + err.message, 'error');
+    }
+}
+
+// ── Start Session ────────────────────────────────────────────────
+async function startSession() {
+    // Save first, then restart
+    await saveConfig();
+    try {
+        const res = await fetch('/api/restart', { method: 'POST' });
+        const result = await res.json();
+        if (res.ok) {
+            showToast('Session starting! The adventure begins...', 'success');
+        } else {
+            showToast('Restart failed: ' + (result.error || 'Unknown error'), 'error');
+        }
+    } catch (err) {
+        showToast('Restart failed: ' + err.message, 'error');
+    }
+}
+
+// ── Toast Notification ───────────────────────────────────────────
+function showToast(message, type = 'success') {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.className = 'toast ' + type + ' show';
+    setTimeout(() => {
+        toast.classList.remove('show');
+    }, 3000);
+}
+
+// ── Initialize ───────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', async () => {
+    await loadConfig();
+    await loadVoices();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+campaign:
+  name: The Lost Crown of Eldenmoor
+  setting: classic fantasy
+  tone: adventurous
+  age_group: 10-13
+guardrails:
+  violence: minimal
+  scary_content: false
+  language: clean
+  player_character_death: false
+  max_narration_words: 120
+  always_winnable: true
+party:
+- name: Finn
+  race: Human
+  class: Ranger
+  player_age: 11
+  special_ability: Eagle Eye — can spot hidden objects and distant threats
+  max_hp: 100
+  starting_gold: 15
+- name: Zara
+  race: Elf
+  class: Mage
+  player_age: 10
+  special_ability: Arcane Shield — can create a protective magic barrier once per
+    encounter
+  max_hp: 80
+  starting_gold: 10
+- name: Bron
+  race: Dwarf
+  class: Warrior
+  player_age: 12
+  special_ability: Stone Stance — becomes immovable and gains double defense for one
+    turn
+  max_hp: 120
+  starting_gold: 12
+characters:
+  narrator:
+    voice: en_US-ryan-high
+    personality: 'A warm, enthusiastic storyteller who paints vivid pictures with
+      words. Speaks with wonder and excitement, making every moment feel epic. Encourages
+      the players and celebrates their creativity.
+
+      '
+  npcs:
+  - name: Elara
+    voice: en_GB-alba-medium
+    personality: 'A wise old herbalist who lives at the edge of the Whispering Woods.
+      Speaks in gentle riddles and always has a kind word. Knows more about the Lost
+      Crown than she lets on.
+
+      '
+    friendly: true
+    motivation: Wants to see the Crown restored to protect the forest
+  - name: Grimjaw
+    voice: en_US-danny-low
+    personality: 'A cunning goblin warlord who has seized the ruins of Eldenmoor Keep.
+      Brags loudly, makes threats, but is secretly a coward when outnumbered. Has
+      a surprising soft spot for his pet rat, Nibbles.
+
+      '
+    friendly: false
+    motivation: Wants the Crown's power to command an army of goblins
+  - name: Thornwick
+    voice: en_GB-cori-high
+    personality: 'An ancient treant who guards the bridge to the Eldenmoor ruins.
+      Speaks very slowly and deliberately. Respects courage and honesty. Will help
+      those who prove their worth with a riddle challenge.
+
+      '
+    friendly: true
+    motivation: Duty-bound to test all who seek the Crown
+adventure:
+  title: The Lost Crown of Eldenmoor
+  arc:
+  - act: 1
+    summary: 'The party arrives at the village of Bramblewood and learns that the
+      ancient Crown of Eldenmoor has been stolen by goblins, causing the protective
+      magic of the forest to fade.
+
+      '
+  - act: 2
+    summary: 'The party journeys through the Whispering Woods, solving puzzles, befriending
+      or outsmarting forest creatures, and crossing Thornwick''s bridge to reach the
+      Eldenmoor ruins.
+
+      '
+  - act: 3
+    summary: 'The party infiltrates Eldenmoor Keep, confronts Grimjaw and his goblin
+      band, recovers the Crown, and restores the forest''s magic in an epic final
+      scene.
+
+      '
+  win_condition: 'The party recovers the Lost Crown of Eldenmoor and places it on
+    the ancient pedestal in the heart of the ruins, restoring the forest''s protective
+    magic and earning the gratitude of all woodland creatures.
+
+    '
+  opening_scene: '[NARRATOR] The sun dips low behind the ancient oaks as your party
+    crests the final hill. Below you lies the village of Bramblewood — thatched rooftops
+    peeking through curls of chimney smoke, a cobblestone square with a bubbling fountain,
+    and at the far edge, the dark tree line of the Whispering Woods. But something
+    feels wrong. The trees at the forest edge are grey and brittle, their leaves curling
+    as if poisoned. A villager spots your party and rushes toward you, waving frantically.
+    "Adventurers! Thank the stars! The Crown — the Crown of Eldenmoor has been taken!
+    The forest is dying! Please, you must help us!" She looks at each of you with
+    desperate hope. What do you do?
+
+    '
