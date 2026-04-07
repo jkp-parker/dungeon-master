@@ -8,7 +8,7 @@ import os
 # ──────────────────────────────────────────────────────────────────────
 # PLATFORM SWITCH — Change this single flag to switch between dev and production
 # ──────────────────────────────────────────────────────────────────────
-DEV_MODE = True  # True = Windows desktop dev, False = Jetson production
+DEV_MODE = False  # True = Windows desktop dev, False = Jetson production
 
 # ──────────────────────────────────────────────────────────────────────
 # PATHS
@@ -19,8 +19,8 @@ CAMPAIGN_FILE = os.path.join(BASE_DIR, "campaign.yaml")
 # ──────────────────────────────────────────────────────────────────────
 # LLM SETTINGS
 # ──────────────────────────────────────────────────────────────────────
-OLLAMA_URL = "http://localhost:11434"
-LLM_MODEL = "mistral:7b-instruct-q4_K_M"
+OLLAMA_URL = "http://172.16.160.31:11434"
+LLM_MODEL = "gemma3:12b"  # Options: gemma3:1b, gemma3:4b, gemma3:12b, mistral:7b-instruct-q4_K_M
 
 # ──────────────────────────────────────────────────────────────────────
 # STT SETTINGS
@@ -41,7 +41,7 @@ DEFAULT_VOICES = {
 }
 
 # Path to the Piper TTS binary — adjust if installed elsewhere
-PIPER_BINARY = os.path.join(BASE_DIR, "piper", "piper.exe")
+PIPER_BINARY = os.path.join(BASE_DIR, "piper", "piper")
 
 # Directory containing Piper .onnx voice model files
 VOICES_DIR = os.path.join(BASE_DIR, "voices")
@@ -64,8 +64,8 @@ AUDIO_CHUNK_SIZE = 1024     # Frames per buffer
 # and the MAX98357A I2S amp for output via ALSA.
 DEV_INPUT_DEVICE_NAME = "Echo Cancelling Speakerphone"
 DEV_OUTPUT_DEVICE_NAME = "Echo Cancelling Speakerphone"
-PROD_INPUT_DEVICE_NAME = "ReSpeaker"
-PROD_OUTPUT_DEVICE_NAME = "default"  # ALSA default routed to MAX98357A
+PROD_INPUT_DEVICE_NAME = "Jabra"
+PROD_OUTPUT_DEVICE_NAME = "Jabra"
 
 # ──────────────────────────────────────────────────────────────────────
 # DISPLAY SETTINGS

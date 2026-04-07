@@ -9,10 +9,29 @@
 # Run with: python main.py
 
 import sys
+import os
 import logging
 import threading
 
 from config import DEV_MODE, CAMPAIGN_FILE, SCREEN_WIDTH, SCREEN_HEIGHT, TARGET_FPS
+
+# ── Single instance lock ────────────────────────────────────────
+LOCK_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".dm.lock")
+
+def _acquire_lock():
+    """Ensure only one instance of the app runs at a time."""
+    import fcntl
+    lock_fd = open(LOCK_FILE, "w")
+    try:
+        fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        print("Dungeon Master is already running.")
+        sys.exit(0)
+    lock_fd.write(str(os.getpid()))
+    lock_fd.flush()
+    return lock_fd
+
+_lock_fd = _acquire_lock()
 
 # ── Logging setup ────────────────────────────────────────────────
 logging.basicConfig(
@@ -30,7 +49,7 @@ if DEV_MODE:
 else:
     logger.info("=" * 50)
     logger.info("  AI DUNGEON MASTER — PRODUCTION MODE (Jetson)")
-    logger.info("  PTT: GPIO pin 18 | Audio: ReSpeaker + I2S")
+    logger.info("  PTT: GPIO pin 18 | Audio: Jabra Speak 710")
     logger.info("=" * 50)
 
 
@@ -50,7 +69,10 @@ class DungeonMasterApp:
         import pygame
         pygame.init()
         pygame.display.set_caption("AI Dungeon Master")
-        self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+        if DEV_MODE:
+            self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+        else:
+            self.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
 
         # Load campaign config (lightweight, just YAML parsing)
         from core.prompt_builder import load_campaign
@@ -111,13 +133,18 @@ class DungeonMasterApp:
             self._init_game_components()
 
             # ── Wire up PTT ──────────────────────────────────────────
+            # Always set UI callbacks for touch-to-talk and spacebar PTT
+            self.ui._ptt_press_callback = self._on_ptt_press
+            self.ui._ptt_release_callback = self._on_ptt_release
             if DEV_MODE:
-                self.ui._ptt_press_callback = self._on_ptt_press
-                self.ui._ptt_release_callback = self._on_ptt_release
-                logger.info("PTT: Using pygame SPACEBAR events (DEV_MODE)")
+                logger.info("PTT: Using pygame SPACEBAR/touch events (DEV_MODE)")
             else:
-                self.ptt.start()
-                logger.info("PTT: GPIO handler started.")
+                try:
+                    self.ptt.start()
+                    logger.info("PTT: GPIO + touch-to-talk active.")
+                except Exception as e:
+                    logger.warning("GPIO unavailable (%s), using touch-to-talk only.", e)
+                    self.ptt = None
 
             # ── Wire up pause menu callbacks ─────────────────────────
             self.ui._on_save_callback = self._save_game
@@ -152,7 +179,8 @@ class DungeonMasterApp:
         self.system_prompt = build_system_prompt(CAMPAIGN_FILE)
 
         from core.llm import LLMClient
-        self.llm = LLMClient(self.system_prompt)
+        max_words = self.campaign_config.get("guardrails", {}).get("max_narration_words", 60)
+        self.llm = LLMClient(self.system_prompt, max_words=max_words)
 
         from core.stt import SpeechToText
         self.stt = SpeechToText()
@@ -281,6 +309,7 @@ class DungeonMasterApp:
 
     def _speak_narration(self, narration: str):
         """Parse narration and speak via TTS with UI sync."""
+        logger.debug("Raw narration to TTS:\n%s", narration)
         self.ui.set_state("speaking")
 
         self.tts.parse_and_speak(
@@ -339,7 +368,8 @@ class DungeonMasterApp:
         self.system_prompt = build_system_prompt(CAMPAIGN_FILE)
 
         from core.llm import LLMClient
-        self.llm = LLMClient(self.system_prompt)
+        max_words = self.campaign_config.get("guardrails", {}).get("max_narration_words", 60)
+        self.llm = LLMClient(self.system_prompt, max_words=max_words)
 
         from core.tts import TextToSpeech
         self.tts = TextToSpeech(self.campaign_config)

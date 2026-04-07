@@ -305,6 +305,12 @@ class TextToSpeech:
         cleaned = re.sub(r"<[^>]+>", "", cleaned)
         # Remove raw JSON objects
         cleaned = re.sub(r"\{[^}]*\}", "", cleaned)
+        # Remove plain-text stat lines (HP:, Gold:, Condition:, etc.)
+        cleaned = re.sub(r"(?i)\b(HP|Gold|Condition|Max HP|Status)\s*:\s*\S+", "", cleaned)
+        # Remove lines that look like player stat summaries (e.g. "Finn: HP 100/100, Gold 10")
+        cleaned = re.sub(r"(?m)^\s*\w+\s*:.*(?:HP|Gold|Condition).*$", "", cleaned)
+        # Remove "Party Update" or "Party Stats" headings
+        cleaned = re.sub(r"(?i)party\s*(update|stats)\s*:?\s*", "", cleaned)
         # Collapse multiple spaces and trim
         cleaned = re.sub(r"\s+", " ", cleaned).strip()
         return cleaned
@@ -336,7 +342,7 @@ class TextToSpeech:
                 ],
                 input=text.encode("utf-8"),
                 capture_output=True,
-                timeout=30,
+                timeout=120,
             )
 
             if result.returncode != 0:

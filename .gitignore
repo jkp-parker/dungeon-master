@@ -31,3 +31,4 @@ Thumbs.db
 # PyAudio build artifacts
 *.so
 *.dll
+.dm.lock

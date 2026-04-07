@@ -143,6 +143,10 @@ class StartScreen:
                 self._save_to_yaml()
                 return "start"
 
+            # Exit button
+            if self._btn_rect("exit").collidepoint(mx, my):
+                return "quit"
+
             # Edit Players button
             if self._btn_rect("players").collidepoint(mx, my):
                 self._screen_name = "players"
@@ -206,6 +210,11 @@ class StartScreen:
         draw_button(screen, start_rect, "Start Adventure", self._f_big_button,
                      start_rect.collidepoint(mouse), BTN_SUCCESS, BTN_SUCCESS_HOVER)
 
+        # Exit button
+        exit_rect = self._btn_rect("exit")
+        draw_button(screen, exit_rect, "Exit", self._f_button,
+                     exit_rect.collidepoint(mouse), BTN_DANGER, BTN_DANGER_HOVER)
+
         # Saved games
         if self.saves:
             draw_centered_text(screen, "Saved Adventures", self._f_heading, TEXT, 348)
@@ -237,6 +246,8 @@ class StartScreen:
             return pygame.Rect(SCREEN_WIDTH // 2 - 80, SCREEN_HEIGHT - 130, 160, 36)
         elif name == "save_player":
             return pygame.Rect(SCREEN_WIDTH // 2 - 100, SCREEN_HEIGHT - 75, 200, 45)
+        elif name == "exit":
+            return pygame.Rect(30, SCREEN_HEIGHT - 60, 100, 40)
         return pygame.Rect(0, 0, 0, 0)
 
     # ═══════════════════════════════════════════════════════════════════

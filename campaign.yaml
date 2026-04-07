@@ -11,13 +11,13 @@ guardrails:
   max_narration_words: 120
   always_winnable: true
 party:
-- name: Finn
-  race: Human
+- name: Stormborn
+  race: Elf
   class: Ranger
-  player_age: 11
+  player_age: 32
   special_ability: Eagle Eye — can spot hidden objects and distant threats
   max_hp: 100
-  starting_gold: 15
+  starting_gold: 1500
 - name: Zara
   race: Elf
   class: Mage
@@ -26,14 +26,6 @@ party:
     encounter
   max_hp: 80
   starting_gold: 10
-- name: Bron
-  race: Dwarf
-  class: Warrior
-  player_age: 12
-  special_ability: Stone Stance — becomes immovable and gains double defense for one
-    turn
-  max_hp: 120
-  starting_gold: 12
 characters:
   narrator:
     voice: en_US-ryan-high
@@ -44,7 +36,7 @@ characters:
       '
   npcs:
   - name: Elara
-    voice: en_GB-alba-medium
+    voice: en_US-ryan-high
     personality: 'A wise old herbalist who lives at the edge of the Whispering Woods.
       Speaks in gentle riddles and always has a kind word. Knows more about the Lost
       Crown than she lets on.
@@ -53,7 +45,7 @@ characters:
     friendly: true
     motivation: Wants to see the Crown restored to protect the forest
   - name: Grimjaw
-    voice: en_US-danny-low
+    voice: en_US-ryan-high
     personality: 'A cunning goblin warlord who has seized the ruins of Eldenmoor Keep.
       Brags loudly, makes threats, but is secretly a coward when outnumbered. Has
       a surprising soft spot for his pet rat, Nibbles.
@@ -62,7 +54,7 @@ characters:
     friendly: false
     motivation: Wants the Crown's power to command an army of goblins
   - name: Thornwick
-    voice: en_GB-cori-high
+    voice: en_US-ryan-high
     personality: 'An ancient treant who guards the bridge to the Eldenmoor ruins.
       Speaks very slowly and deliberately. Respects courage and honesty. Will help
       those who prove their worth with a riddle challenge.

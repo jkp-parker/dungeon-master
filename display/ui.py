@@ -17,7 +17,7 @@ import threading
 import logging
 import pygame
 
-from config import SCREEN_WIDTH, SCREEN_HEIGHT, TARGET_FPS
+from config import SCREEN_WIDTH, SCREEN_HEIGHT, TARGET_FPS, DEV_MODE
 from display.mouth import MouthAnimator
 from display.party_bar import PartyBar
 
@@ -66,7 +66,10 @@ class GameUI:
         else:
             pygame.init()
             pygame.display.set_caption("AI Dungeon Master")
-            self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+            if DEV_MODE:
+                self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+            else:
+                self.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
 
         self.clock = pygame.time.Clock()
 
@@ -78,6 +81,7 @@ class GameUI:
         self._ptt_press_callback = None
         self._ptt_release_callback = None
         self._space_held = False
+        self._touch_held = False  # Touch-to-talk state for touchscreen
 
         # ── Shared state (updated from other threads) ────────────────
         self._lock = threading.Lock()
@@ -240,6 +244,16 @@ class GameUI:
                     if event.type == pygame.MOUSEBUTTONDOWN:
                         if self._pause_btn_rect.collidepoint(event.pos):
                             self._paused = True
+                        elif not self._touch_held:
+                            # Touch-to-talk: touch anywhere else to start recording
+                            self._touch_held = True
+                            if self._ptt_press_callback:
+                                self._ptt_press_callback()
+                    elif event.type == pygame.MOUSEBUTTONUP:
+                        if self._touch_held:
+                            self._touch_held = False
+                            if self._ptt_release_callback:
+                                self._ptt_release_callback()
                     if event.type == pygame.KEYDOWN:
                         if event.key == pygame.K_ESCAPE:
                             self._paused = True  # Open pause menu

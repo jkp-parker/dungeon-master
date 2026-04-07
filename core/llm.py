@@ -35,13 +35,14 @@ class LLMClient:
     LLMClient instance to clear history.
     """
 
-    def __init__(self, system_prompt: str):
+    def __init__(self, system_prompt: str, max_words: int = 60):
         """
         Initialize the LLM client with a system prompt.
 
         Args:
             system_prompt: The full system prompt built by prompt_builder.py.
                            This tells the LLM how to be a Dungeon Master.
+            max_words: Hard cap on narration words (truncates if LLM exceeds it).
         """
         # The conversation history is a list of message dicts, starting with
         # the system prompt. Every player action and LLM response gets appended.
@@ -50,6 +51,7 @@ class LLMClient:
         ]
         self.api_url = f"{OLLAMA_URL}/api/chat"
         self.model = LLM_MODEL
+        self.max_words = max_words
 
     def send(self, player_input: str) -> tuple[str, dict | None]:
         """
@@ -80,6 +82,18 @@ class LLMClient:
         # Split the response into narration text and party update data
         narration, party_data = self._parse_response(raw_response)
 
+        # Hard truncate if LLM ignored word limit (keep complete sentences)
+        if self.max_words and len(narration.split()) > self.max_words * 1.5:
+            words = narration.split()[:self.max_words]
+            narration = " ".join(words)
+            # Try to end at a sentence boundary
+            for end in (".","!","?"):
+                idx = narration.rfind(end)
+                if idx > len(narration) // 2:
+                    narration = narration[:idx + 1]
+                    break
+            logger.info("Truncated narration to %d words.", len(narration.split()))
+
         return narration, party_data
 
     def get_opening_narration(self) -> tuple[str, dict | None]:
@@ -104,6 +118,9 @@ class LLMClient:
             "model": self.model,
             "messages": self.history,
             "stream": False,  # We want the complete response at once
+            "options": {
+                "num_predict": int(self.max_words * 2) + 200,  # narration + room for party_update JSON
+            },
         }
 
         for attempt in range(2):  # Try twice before giving up
@@ -180,6 +197,8 @@ class LLMClient:
 
         # Remove the party update block from the narration text
         narration = PARTY_UPDATE_PATTERN.sub("", raw).strip()
+        # Also strip incomplete/truncated party_update blocks (no closing tag)
+        narration = re.sub(r"<party_update>.*", "", narration, flags=re.DOTALL).strip()
 
         return narration, party_data
 
